@@ -136,6 +136,7 @@ def _tracked_status_lines() -> list[str]:
         check=True,
         capture_output=True,
         text=True,
+        timeout=300,
     )
     return [line.rstrip() for line in result.stdout.splitlines() if line.strip()]
 
@@ -200,6 +201,7 @@ def _git_head() -> str:
         check=True,
         capture_output=True,
         text=True,
+        timeout=300,
     )
     return result.stdout.strip()
 
@@ -281,7 +283,7 @@ def _stage_paths(paths: list[str]) -> None:
     batch_size = 40
     for i in range(0, len(paths), batch_size):
         batch = paths[i : i + batch_size]
-        subprocess.run(["git", "add", "-f", "--", *batch], cwd=REPO_ROOT, check=True)
+        subprocess.run(["git", "add", "-f", "--", *batch], cwd=REPO_ROOT, check=True, timeout=300)
 
 
 def _commit_message(cycle_number: int, loop_reports: dict[str, dict[str, Any]]) -> str:
@@ -305,11 +307,11 @@ def _maybe_commit(cycle_number: int, loop_reports: dict[str, dict[str, Any]], po
     if not paths:
         return None
     _stage_paths(paths)
-    staged = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=REPO_ROOT)
+    staged = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=REPO_ROOT, timeout=300)
     if staged.returncode == 0:
         return None
     message = _commit_message(cycle_number, loop_reports)
-    subprocess.run(["git", "commit", "-m", message], cwd=REPO_ROOT, check=True)
+    subprocess.run(["git", "commit", "-m", message], cwd=REPO_ROOT, check=True, timeout=300)
     return message
 
 
@@ -412,9 +414,9 @@ def _run_supervisor_cycle(cycle_number: int, state: dict[str, Any], policy: dict
     if dirty_paths and not no_commit:
         # Auto-commit leftover dirty files from previous cycle instead of crashing
         _stage_paths(dirty_paths)
-        staged = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=REPO_ROOT)
+        staged = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=REPO_ROOT, timeout=300)
         if staged.returncode != 0:
-            subprocess.run(["git", "commit", "-m", f"Tri-loop cycle {cycle_number}: commit leftover artifacts"], cwd=REPO_ROOT, check=True)
+            subprocess.run(["git", "commit", "-m", f"Tri-loop cycle {cycle_number}: commit leftover artifacts"], cwd=REPO_ROOT, check=True, timeout=300)
     elif dirty_paths and no_commit:
         raise RuntimeError(f"tracked worktree is dirty: {', '.join(dirty_paths)}")
 
