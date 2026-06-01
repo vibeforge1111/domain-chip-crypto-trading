@@ -87,10 +87,12 @@ def _git_commit(message: str) -> bool:
             cwd=REPO_ROOT,
             check=True,
             capture_output=True,
+            timeout=300,
         )
         staged = subprocess.run(
             ["git", "diff", "--cached", "--quiet"],
             cwd=REPO_ROOT,
+            timeout=300,
         )
         if staged.returncode == 0:
             return False
@@ -99,6 +101,7 @@ def _git_commit(message: str) -> bool:
             cwd=REPO_ROOT,
             check=True,
             capture_output=True,
+            timeout=300,
         )
         return True
     except subprocess.CalledProcessError:
