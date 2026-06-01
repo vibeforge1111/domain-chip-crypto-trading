@@ -12,3 +12,4 @@ venv/
 *.db
 *.sqlite
 .spark-swarm/
+artifacts/runs/
