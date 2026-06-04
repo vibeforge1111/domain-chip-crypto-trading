@@ -203,6 +203,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Run one bounded BTC backtest loop.")
     parser.add_argument("--commit-if-material-change", action="store_true")
     parser.add_argument("--persist-report-on-noop", action="store_true")
+    parser.add_argument("--output-dir", default="artifacts/backtests", help="Backtest output directory (default: artifacts/backtests)")
     args = parser.parse_args()
     report = run_backtest_loop(
         commit_if_material_change=args.commit_if_material_change,
