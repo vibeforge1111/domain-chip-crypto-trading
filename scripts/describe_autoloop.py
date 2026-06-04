@@ -189,6 +189,7 @@ def _render_text(summary: dict[str, Any]) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Describe the current crypto-trading autoloop state.")
     parser.add_argument("--format", choices=["text", "json"], default="text")
+    parser.add_argument("--verbose", action="store_true", help="Show detailed output")
     args = parser.parse_args()
 
     summary = _build_summary()
