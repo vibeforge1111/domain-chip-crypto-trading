@@ -414,6 +414,7 @@ def main() -> None:
     parser.add_argument("--watch", action="store_true", help="Continuous monitoring mode")
     parser.add_argument("--interval", type=int, default=300, help="Watch interval in seconds")
     parser.add_argument("--bankroll", type=float, default=1000.0, help="Bankroll for position sizing")
+    parser.add_argument("--min-confidence", type=float, default=0.0, help="Minimum confidence threshold for signals (default: 0.0)")
     args = parser.parse_args()
 
     if args.all_strategies:
