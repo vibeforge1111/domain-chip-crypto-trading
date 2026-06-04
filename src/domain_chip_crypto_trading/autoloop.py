@@ -292,6 +292,7 @@ def build_parser() -> argparse.ArgumentParser:
     run_parser.add_argument("--disable-learning", action="store_true", help="Skip the learning lane.")
     run_parser.add_argument("--disable-backtest", action="store_true", help="Skip the backtest lane.")
     run_parser.add_argument("--disable-paper-trade", action="store_true", help="Skip the paper-trade lane.")
+    run_parser.add_argument("--verbose", action="store_true", help="Enable verbose output.")
 
     run_once_parser = subparsers.add_parser("run-once", help="Run one bounded supervisor cycle.")
     run_once_parser.add_argument("--no-commit", action="store_true", help="Never commit from this run.")
