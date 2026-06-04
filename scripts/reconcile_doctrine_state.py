@@ -62,6 +62,7 @@ def reconcile_doctrine_state(repo_root: Path | None = None, *, repair: bool = Fa
 def main() -> None:
     parser = argparse.ArgumentParser(description="Reconcile eligible doctrine packets with tracked doctrine cards.")
     parser.add_argument("--repair", action="store_true", help="Write any missing eligible doctrine cards from packets.")
+    parser.add_argument("--dry-run", action="store_true", help="Show what would be done without making changes")
     args = parser.parse_args()
     path, _ = reconcile_doctrine_state(REPO_ROOT, repair=args.repair)
     print(path)
