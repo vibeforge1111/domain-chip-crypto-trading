@@ -104,6 +104,7 @@ def main() -> None:
     parser.add_argument("--watch", action="store_true", help="Continuous monitoring")
     parser.add_argument("--interval", type=int, default=300, help="Watch interval (seconds)")
     parser.add_argument("--bankroll", type=float, default=100.0, help="Bankroll for sizing")
+    parser.add_argument("--threshold", type=float, default=0.5, help="Signal threshold (default: 0.5)")
     args = parser.parse_args()
 
     kelly_q = _kelly_quarter(SOL_PAPER_WR)
