@@ -466,6 +466,7 @@ def main() -> None:
     parser.add_argument("--min-trades", type=int, default=0, help="Minimum trade count gate (default: 0, WF is sole gate)")
     parser.add_argument("--no-pairs", action="store_true", help="Skip pair guard mutations")
     parser.add_argument("--no-commit", action="store_true", help="Skip git commits")
+    parser.add_argument("--log-level", default="INFO", choices=["DEBUG", "INFO", "WARNING", "ERROR"], help="Set logging level (default: INFO)")
     args = parser.parse_args()
 
     run_forge_loop(
