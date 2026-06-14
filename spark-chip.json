@@ -1,16 +1,77 @@
 {
-  "schema_version": "spark-chip.v1",
+  "schema_version": "spark-chip.v2",
   "io_protocol": "spark-hook-io.v1",
   "chip_name": "domain-chip-crypto-trading",
   "description": "Crypto trading domain chip with tri-loop autoloop: doctrine discovery, walk-forward backtesting, and live paper trading across BTC/ETH/SOL.",
   "domain": "trading",
   "version": "1.0.0",
-  "capabilities": ["evaluate", "suggest", "packets", "watchtower"],
+  "capabilities": [
+    "evaluate",
+    "suggest",
+    "packets",
+    "watchtower"
+  ],
   "commands": {
-    "evaluate": ["python", "-m", "domain_chip_crypto_trading.cli", "evaluate"],
-    "suggest": ["python", "-m", "domain_chip_crypto_trading.cli", "suggest"],
-    "packets": ["python", "-m", "domain_chip_crypto_trading.cli", "packets"],
-    "watchtower": ["python", "-m", "domain_chip_crypto_trading.cli", "watchtower"]
+    "evaluate": [
+      "python",
+      "-m",
+      "domain_chip_crypto_trading.cli",
+      "evaluate"
+    ],
+    "suggest": [
+      "python",
+      "-m",
+      "domain_chip_crypto_trading.cli",
+      "suggest"
+    ],
+    "packets": [
+      "python",
+      "-m",
+      "domain_chip_crypto_trading.cli",
+      "packets"
+    ],
+    "watchtower": [
+      "python",
+      "-m",
+      "domain_chip_crypto_trading.cli",
+      "watchtower"
+    ]
   },
-  "workspace_excludes": ["live/generated_guards/.cache", "artifacts/", ".obsidian"]
+  "workspace_excludes": [
+    "live/generated_guards/.cache",
+    "artifacts/",
+    ".obsidian"
+  ],
+  "manifest_version": 2,
+  "requires_runtime": {
+    "spark-intelligence-builder": ">=0.1.0"
+  },
+  "task_topics": [
+    "trading",
+    "domain",
+    "chip",
+    "crypto"
+  ],
+  "task_keywords": [
+    "crypto",
+    "trading",
+    "domain",
+    "chip",
+    "with",
+    "tri",
+    "loop",
+    "autoloop",
+    "doctrine",
+    "discovery",
+    "walk",
+    "forward",
+    "backtesting",
+    "and",
+    "live",
+    "paper",
+    "across",
+    "btc",
+    "eth",
+    "sol"
+  ]
 }
